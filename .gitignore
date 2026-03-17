@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Foundry
+out/
+cache/
+lib/
+
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Images (optimize)
+*.png
+*.jpg
+*.jpeg
+*.gif
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock

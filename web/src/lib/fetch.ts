@@ -9,17 +9,16 @@ import {
 } from "wagmi";
 import { gql, request } from "graphql-request";
 
-import {
-  RENFT_GRAPHQL_URL,
-  DEFAULT_NFT_IMG_URL,
-  config,
-  PROTOCOL_CONFIG,
-} from "@/config";
-import { NFTInfo, RentoutOrderMsg } from "@/types";
+// 这里移除重复导入
+// import { RENFT_GRAPHQL_URL, DEFAULT_NFT_IMG_URL, config, PROTOCOL_CONFIG } from "@/config";
+
+import { config, PROTOCOL_CONFIG } from "@/config";
+import { RentoutOrderMsg } from "@/types";
 import { sepolia } from "viem/chains";
 import { readContract } from "viem/actions";
 import { ERC721ABI, marketABI } from "./abi";
 import { Address } from "viem";
+
 
 interface GQL {
   query: string;

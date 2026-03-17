@@ -77,20 +77,26 @@ export default function Rentout() {
       };
       console.log(order);
       const response = await fetch("/api/listing", {
-        maker: userWallet!,
-        nft_ca: selectedNft.ca,
-        token_id: BigInt(selectedNft.tokenId),
-        daily_rent: parseUnits(dailyRentRef.current!.value, 18),
-        max_rental_duration: BigInt(
-          Number(maxRentalDurationRef.current!.value) * oneday
-        ),
-        min_collateral: parseUnits(collateralRef.current!.value, 18),
-        list_endtime: BigInt(
-          Math.ceil(Date.now() / 1000) +
-            Number(listLifetimeRef.current!.value) * oneday
-        ),
-      } as RentoutOrderMsg;
-
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          maker: userWallet!,
+          nft_ca: selectedNft.ca,
+          token_id: BigInt(selectedNft.tokenId),
+          daily_rent: parseUnits(dailyRentRef.current!.value, 18),
+          max_rental_duration: BigInt(
+            Number(maxRentalDurationRef.current!.value) * oneday
+          ),
+          min_collateral: parseUnits(collateralRef.current!.value, 18),
+          list_endtime: BigInt(
+            Math.ceil(Date.now() / 1000) +
+              Number(listLifetimeRef.current!.value) * oneday
+          )
+        } as RentoutOrderMsg)
+      });
+      
       console.log("info:", chainId, PROTOCOL_CONFIG[chainId!].domain);
 
       // TODO 请求钱包签名，获得签名信息
